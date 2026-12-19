@@ -86,7 +86,11 @@ jobs:
             echo "changes=true" >> "$GITHUB_ENV"
           fi
 
+      # The upgrade lands with [skip ci], so this is the only check it gets.
+      # A failure still opens the pull request, to show what broke, but keeps
+      # it from being merged and fails the run.
       - name: Trunk Check
+        id: trunk-check
         if: env.changes == 'true'
         uses: trunk-io/trunk-action@e1234e67a86010d61ddac8d8ebf4b783e2ffd2fa # v2.0.0
         with:
@@ -119,8 +123,21 @@ jobs:
               --title "Automated trunk upgrade $(cat .github/pr_title.log) [skip ci]" \
               --body-file .github/pr_body.log
           fi
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
 
-          gh pr merge --admin --squash --delete-branch automated/trunk-upgrade
+      - name: Merge pull request
+        if: env.changes == 'true' && steps.trunk-check.outcome == 'success'
+        run: gh pr merge --admin --squash --delete-branch automated/trunk-upgrade
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+
+      - name: Report failed Trunk Check
+        if: env.changes == 'true' && steps.trunk-check.outcome == 'failure'
+        run: |-
+          gh pr comment automated/trunk-upgrade \
+            --body "Trunk Check failed after the upgrade, so this pull request was not merged: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          exit 1
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
 
