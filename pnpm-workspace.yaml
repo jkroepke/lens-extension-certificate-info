@@ -7,14 +7,16 @@ engineStrict: true
 
 # pnpm holds back any version younger than minimumReleaseAge (1 day by
 # default). @freelensapp/extensions is adopted on the day of a Freelens
-# release, together with the stack it was built with. The other entries are
-# the ones Freelens has, one exact version each, for security fixes that
-# cannot wait. Remove such an entry once that version is older than the
-# policy: the exclusion is then a no-op.
+# release, together with the stack it was built with. electron is exempt as a
+# whole, as in Freelens, whose catalog takes each Electron release on the day
+# it is out; Renovate follows that catalog through a datasource without
+# release dates, so it cannot wait the day either. Any other entries are the
+# ones Freelens has, one exact version each, for security fixes that cannot
+# wait. Remove such an entry once that version is older than the policy: the
+# exclusion is then a no-op.
 minimumReleaseAgeExclude:
   - '@freelensapp/extensions'
-  # Node 24.22.1, the fix of CVE-2026-111497.
-  - electron@44.10.0
+  - electron
 
 shellEmulator: true
 
