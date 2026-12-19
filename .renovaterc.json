@@ -61,7 +61,7 @@
       "description": [
         "Libraries that Freelens also has take the version of its default catalog in pnpm-workspace.yaml on main: the extension compiles and tests against the versions the host runs.",
         "Every dependency except the ones excluded with ! here: a dependency added to package.json is in the Freelens catalog unless it is added to that list. One that is in neither fails its lookup on the Dependency Dashboard.",
-        "The custom datasource has no release dates, so minimumReleaseAge is off; Freelens has the same pnpm policy and adopts only versions that already satisfy it."
+        "The custom datasource has no release dates, so minimumReleaseAge is off; Freelens has the same pnpm policy and adopts only versions that already satisfy it, except electron, which Freelens and pnpm-workspace.yaml here both exempt from it."
       ],
       "matchManagers": ["npm"],
       "matchDepTypes": ["dependencies", "devDependencies"],
