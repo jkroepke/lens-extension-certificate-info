@@ -34,15 +34,15 @@ jobs:
       - name: Get version from package.json
         id: package-json
         run: |
-          echo "version=$(yq -r .version package.json)" >> $GITHUB_OUTPUT
+          echo "version=$(yq -r .version package.json)" >> "$GITHUB_OUTPUT"
 
       - name: Check if version is release
         id: check-version
         run: |
           if [[ "${{ steps.package-json.outputs.version }}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
-            echo "is_release=true" >> $GITHUB_OUTPUT
+            echo "is_release=true" >> "$GITHUB_OUTPUT"
           else
-            echo "is_release=false" >> $GITHUB_OUTPUT
+            echo "is_release=false" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0

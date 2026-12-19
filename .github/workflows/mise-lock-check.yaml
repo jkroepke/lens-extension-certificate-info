@@ -47,6 +47,8 @@ jobs:
 
           # toml is spelled out because it has no single-letter alias; -ot is
           # tsv, whose header row is what tail drops.
+          # The single quotes keep $tool and $entry for yq, not the shell.
+          # shellcheck disable=SC2016
           flatten() {
             yq -ptoml -ot '
               [

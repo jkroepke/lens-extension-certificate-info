@@ -49,7 +49,7 @@ jobs:
 
       - name: Get pnpm cache directory
         shell: bash
-        run: echo "pnpm_cache_dir=$(pnpm store path)" >> ${GITHUB_ENV}
+        run: echo "pnpm_cache_dir=$(pnpm store path)" >> "$GITHUB_ENV"
 
       - name: Use pnpm cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -81,9 +81,9 @@ jobs:
       - name: Check for changes
         run: |
           if git diff --exit-code; then
-            echo "changes=false" >> $GITHUB_ENV
+            echo "changes=false" >> "$GITHUB_ENV"
           else
-            echo "changes=true" >> $GITHUB_ENV
+            echo "changes=true" >> "$GITHUB_ENV"
           fi
 
       - name: Trunk Check
