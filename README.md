@@ -8,21 +8,27 @@
 
 ⭐ Don't forget to star this repository! ⭐
 
+> [!IMPORTANT]
+> **This extension is retired.** Freelens 2.1.0 and newer shows the certificates of a Secret without an extension, so you can uninstall this one after the update. With both, the Secret details show two certificate sections.
+>
+> On Freelens 2.0.x, version 5.0.0 of this extension keeps working.
+>
+> The section in Freelens does not show the key type, the full subject, SANs other than DNS names and IP addresses, whether a certificate is self-signed, or a warning for one that is not valid yet.
+
 Show certificate metadata and expiry dates for certificates inside Kubernetes secrets.
 
 ![Certificate details in secrets overview](docs/secrets.png)
 
 Only PEM-formatted certificate blocks are supported.
 
-Pull requests for more formats like Java Keystore or PKCS#12 are welcome.
-
 ## Compatibility
 
-| Version                                                | Extension Version |
-| ------------------------------------------------------ | ----------------- |
-| [OpenLens](https://github.com/MuhammedKalkan/OpenLens) | <3                |
-| [FreeLens](https://github.com/freelensapp/freelens) 1  | 4                 |
-| [FreeLens](https://github.com/freelensapp/freelens) 2  | >=5               |
+| Version                                                   | Extension Version    |
+| --------------------------------------------------------- | -------------------- |
+| [OpenLens](https://github.com/MuhammedKalkan/OpenLens)    | <3                   |
+| [FreeLens](https://github.com/freelensapp/freelens) 1     | 4                    |
+| [FreeLens](https://github.com/freelensapp/freelens) 2.0   | 5                    |
+| [FreeLens](https://github.com/freelensapp/freelens) >=2.1 | not needed, built in |
 
 ## Installation
 
